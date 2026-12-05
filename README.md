@@ -14,6 +14,12 @@ Capture speech, send it to your DialogMachine host, and play the agent's respons
   <img src="https://img.shields.io/badge/Transport-Device%20JWT-059669?style=for-the-badge&logo=jsonwebtokens&logoColor=white" alt="Device JWT" />
 </p>
 
+<p>
+  <a href="https://www.youtube.com/watch?v=xQChYK3Qhdg">
+    <img src="https://img.youtube.com/vi/xQChYK3Qhdg/hqdefault.jpg" alt="Watch the DialogMachine Device demo on YouTube" width="560" />
+  </a>
+</p>
+
 [DialogMachine Console host](https://github.com/Muhammad-Yunus/DialogMachineConsole)
 
 </div>
