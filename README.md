@@ -16,7 +16,7 @@ Capture speech, send it to your DialogMachine host, and play the agent's respons
 
 <p>
   <a href="https://www.youtube.com/watch?v=xQChYK3Qhdg">
-    <img src="https://img.youtube.com/vi/xQChYK3Qhdg/hqdefault.jpg" alt="Watch the DialogMachine Device demo on YouTube" width="560" />
+    <img src="https://img.youtube.com/vi/xQChYK3Qhdg/maxresdefault.jpg" alt="Watch the DialogMachine Device demo on YouTube" width="560" />
   </a>
 </p>
 
