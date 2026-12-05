@@ -28,18 +28,28 @@ Capture speech, send it to your DialogMachine host, and play the agent's respons
 - Shows `READY`, `LISTENING`, `THINKING`, or `ERROR` on a 128×128 ST7735 TFT.
 - Supports a GPIO2 microphone-to-speaker loopback test and a configured relay output.
 
-## Hardware
+## Pin mapping
 
-| Component | Connection |
-| --- | --- |
-| ESP32-S3 DevKit C1 | PlatformIO target `esp32-s3-devkitc-1` |
-| INMP441 microphone | BCLK GPIO4, WS GPIO5, SD GPIO6; 16 kHz mono |
-| PCM5102A DAC | BCLK GPIO15, LRCK GPIO16, DOUT GPIO17; 24 kHz |
-| ST7735 128×128 TFT | MOSI GPIO11, SCLK GPIO12, CS GPIO10, DC GPIO9, RST GPIO13, BL GPIO21 |
-| Push-to-talk button | GPIO1 to GND; active-low with internal pull-up |
-| Audio-test button | GPIO2 to GND; active-low, interrupt-triggered |
-| Status LED | GPIO48 |
-| Relay 1 | GPIO14 |
+| ESP32-S3 GPIO | Signal | Connected component | Notes |
+| --- | --- | --- | --- |
+| GPIO1 | PTT button | Push-to-talk switch | Active-low; connect switch to GND; internal pull-up |
+| GPIO2 | Audio-test button | Test switch | Active-low; connect switch to GND; falling-edge interrupt |
+| GPIO4 | I2S mic BCLK | INMP441 | Microphone bit clock |
+| GPIO5 | I2S mic WS | INMP441 | Word select / LR clock |
+| GPIO6 | I2S mic SD | INMP441 | Microphone data out |
+| GPIO9 | TFT DC | ST7735 | Data / command |
+| GPIO10 | TFT CS | ST7735 | Chip select |
+| GPIO11 | TFT MOSI | ST7735 | SPI data |
+| GPIO12 | TFT SCLK | ST7735 | SPI clock |
+| GPIO13 | TFT RST | ST7735 | Display reset |
+| GPIO14 | Relay 1 | Relay module | Configured IoT digital output |
+| GPIO15 | I2S DAC BCLK | PCM5102A | DAC bit clock |
+| GPIO16 | I2S DAC LRCK | PCM5102A | DAC left/right clock |
+| GPIO17 | I2S DAC DOUT | PCM5102A | Audio data out |
+| GPIO21 | TFT BL | ST7735 | Backlight |
+| GPIO48 | Status LED | LED | Firmware status indicator |
+
+Audio configuration: **INMP441 at 16 kHz mono** and **PCM5102A at 24 kHz**. The target board is the ESP32-S3 DevKit C1 (`esp32-s3-devkitc-1`).
 
 The firmware enables QSPI PSRAM in `platformio.ini`; use a module variant with PSRAM fitted. The tested module is marked **M0N8R2** (8 MB flash, 2 MB PSRAM).
 
@@ -115,7 +125,7 @@ Follow the current [DialogMachine Console README](https://github.com/Muhammad-Yu
    ```
 
 3. Edit `.env` and configure `GEMINI_API_KEY`, `APP_URL`, PostgreSQL (`DB_*`), RustFS (`RUSTFS_*`), and `CREDENTIAL_ENCRYPTION_KEY`. Use a strong private encryption key.
-4. Set `APP_URL` to an address the ESP32 can reach, for example `http://192.168.1.20:3000`; do not use `localhost` as the device's host address.
+4. Set `APP_URL` to the host's current LAN IP or a DNS name reachable by the ESP32, such as `http://<YOUR_HOST_LAN_IP>:3000`. Do not use `localhost` as the device's host address; replace the placeholder with your actual host address.
 5. Install dependencies, initialize the database schema, and start the host:
 
    ```powershell
@@ -143,11 +153,11 @@ Ensure the host is reachable from the board over the network and that its firewa
    ```cpp
    #define WIFI_SSID       "YOUR_WIFI_SSID"
    #define WIFI_PASSWORD   "YOUR_WIFI_PASSWORD"
-   #define DM_BACKEND_URL  "http://192.168.1.20:3000"
+   #define DM_BACKEND_URL  "http://<YOUR_HOST_LAN_IP>:3000"
    #define DM_DEVICE_JWT   "PASTE_DEVICE_JWT_FROM_DIALOGMACHINE"
    ```
 
-   `DM_BACKEND_URL` is the host origin only: do not append `/api` or a trailing slash. The device JWT is sent in the `Authorization: Bearer ...` header.
+   Replace `<YOUR_HOST_LAN_IP>` with the host's current LAN IP or DNS name. `DM_BACKEND_URL` is the host origin only: do not append `/api` or a trailing slash. The device JWT is sent in the `Authorization: Bearer ...` header.
 
 > **Credential safety:** `src/config.h` is local and excluded from Git. Keep real Wi-Fi credentials and device JWTs out of commits; commit the sanitized `src/config.example.h` instead. Rotate/revoke a device token if it is exposed.
 
