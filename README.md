@@ -60,7 +60,13 @@ DialogMachineFirmware/
 ├── platformio.ini       # ESP32-S3 target, Arduino framework, libraries, PSRAM settings
 ├── .vscode/             # VS Code / PlatformIO workspace settings
 ├── src/
-│   ├── main.cpp         # Wi-Fi, I2S, HTTP/device protocol, voice flow, GPIO and loopback
+│   ├── main.cpp         # Setup, main loop, buttons and subsystem orchestration
+│   ├── audio_manager.h  # Audio subsystem interface
+│   ├── audio_manager.cpp # I2S capture/playback, WAV handling and audio tests
+│   ├── device_client.h  # Backend/device-client interface
+│   ├── device_client.cpp # HTTP, device config, heartbeat and voice-turn responses
+│   ├── display_manager.h # Display subsystem interface and shared UI state
+│   ├── display_manager.cpp # ST7735 initialization and status rendering
 │   ├── config.h         # Board pins, Wi-Fi, host URL and device token
 │   ├── ui_layout.h      # Status mapping and ST7735 layout/rendering
 │   └── ui_icons.h       # READY / ERROR / THINKING / LISTENING RGB565 icons
